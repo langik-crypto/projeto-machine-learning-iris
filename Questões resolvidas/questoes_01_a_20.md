@@ -11,7 +11,8 @@
 | 8 a 10 | Com respostas |
 | 11 | Respondida com base na avaliação AV03 |
 | 12 | Respondida com base na avaliação AV03 |
-| 13 e 14 | Campos em branco |
+| 13 | Respondida com base na avaliação AV03 |
+| 14 | Campo em branco |
 | 15 a 19 | Com respostas |
 | 20 | Não localizada no PDF |
 
@@ -592,12 +593,44 @@ Assim, cada dobra contém 24 flores para validação e as outras 96 são utiliza
 
 ## Questão 13
 
-> **Pendente no material de origem:** o PDF apresenta apenas os campos “Letra a) (escreva aqui)”, “Letra b) (escreva aqui)”, “Letra c) (escreva aqui)” e “Letra d) (escreva aqui)”. Não há enunciados nem respostas preenchidas.
+### a) Diagnostique as profundidades 1 e 6 (underfitting, equilíbrio ou overfitting) e calcule a distância treino − validação de cada uma.
 
-- **a)** Enunciado e resposta não constam no PDF.
-- **b)** Enunciado e resposta não constam no PDF.
-- **c)** Enunciado e resposta não constam no PDF.
-- **d)** Enunciado e resposta não constam no PDF.
+**Resposta:**
+
+- **Profundidade 1 — Underfitting (subajuste):** o modelo é excessivamente simples e apresenta desempenho baixo tanto no treino (0,633) quanto na validação (0,617). A distância é: 0,633 − 0,617 = **0,016**.
+- **Profundidade 6 — Overfitting (sobreajuste):** o modelo ajusta-se muito aos dados de treino (0,890), mas perde capacidade de generalização na validação (0,725). A distância é: 0,890 − 0,725 = **0,165**.
+
+### b) Por que o Lasso foi melhor que a regressão linear simples e o Ridge (alpha = 10) na demonstração com ruído? Por que isso não significa que o Lasso seja melhor no projeto real?
+
+**Resposta:**
+
+O Lasso (regularização L1) obteve o melhor R² de validação (**0,962**) porque pode zerar exatamente os coeficientes de variáveis pouco relevantes, realizando seleção de variáveis. Na demonstração, reduziu o número de coeficientes diferentes de zero de 23 para 9.
+
+A regressão linear sem regularização manteve os 23 coeficientes, incluindo variáveis de ruído. Já o Ridge (alpha = 10) apenas reduziu o tamanho dos coeficientes, sem zerá-los, e apresentou R² de validação de **0,888**, indicando que essa penalização prejudicou o ajuste nesse experimento.
+
+Isso não significa que o Lasso seja sempre melhor no projeto real, pois o resultado depende dos dados, das variáveis disponíveis e da validação utilizada. A demonstração com ruído artificial não garante que o mesmo comportamento será observado em dados reais.
+
+### c) A logística (0,958) ficou abaixo do SVM (0,972). Por que o modelo final é mesmo a regressão logística? Aplique a regra "dentro de 1 desvio do melhor".
+
+**Resposta:**
+
+O SVM apresentou a maior acurácia média (0,972), com desvio-padrão de 0,026. Pela regra prática de ficar dentro de um desvio-padrão do melhor resultado:
+
+0,972 − 0,026 = **0,946**.
+
+A regressão logística obteve 0,958, portanto está acima de 0,946 e atende ao critério. Como é o modelo de menor complexidade (nível 1), aplica-se o princípio da parcimônia: escolhe-se o modelo mais simples, mais fácil de interpretar e com desempenho dentro da faixa aceita pela regra.
+
+Essa regra é um critério prático de seleção de modelos, não uma demonstração formal de equivalência estatística.
+
+### d) No teste, a acurácia foi 0,933 (IC 95% de 0,83 a 1,00). A meta (>= 0,93) foi atingida por qual margem? Por que o teste só pode ser aberto uma vez?
+
+**Resposta:**
+
+A meta era acurácia igual ou superior a 0,930. O resultado obtido foi 0,933.
+
+Margem = 0,933 − 0,930 = **0,003**, ou seja, **0,3 ponto percentual** acima da meta.
+
+O conjunto de teste deve ser aberto apenas uma vez para evitar vazamento de dados e que o modelo seja ajustado repetidamente com base nos resultados desse conjunto. Assim, preserva-se uma avaliação final mais imparcial da capacidade de generalização do modelo.
 
 ---
 
