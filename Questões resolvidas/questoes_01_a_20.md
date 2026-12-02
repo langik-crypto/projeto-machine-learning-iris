@@ -25,7 +25,7 @@
 | [17](#questao-17) | PCA e t-SNE | Respondida |
 | [18](#questao-18) | Reprodutibilidade, interpretabilidade e análise de erros | Respondida |
 | [19](#questao-19) | Comunicação de resultados | Respondida |
-| [20](#questao-20) | Apresentação final e Canvas previsto × realizado | Respostas pendentes |
+| [20](#questao-20) | Apresentação final e Canvas previsto × realizado | Respondida |
 
 > Clique no número da questão para ir diretamente à respectiva seção.
 ---
@@ -913,15 +913,59 @@ Arredondando para uma casa decimal, a nota é **8,8**.
 <a id="questao-20"></a>
 ## Questão 20
 
-> **Enunciado localizado na avaliação AV03:** a questão aborda a apresentação final e o Canvas previsto × realizado. As respostas dos itens ainda não foram incorporadas a este documento.
+### a) Calcule a nota de uma equipe com notas 3, 4, 4, 3, 2 e 4 (na ordem dos critérios acima).
 
-- **a)** Resposta pendente.
-- **b)** Resposta pendente.
-- **c)** Resposta pendente.
-- **d)** Resposta pendente.
+**Resposta:**
+
+A nota é calculada multiplicando cada nota da equipe pelo peso do critério, dividido por 4:
+
+- Domínio técnico: (3/4) × 2,5 = **1,875**.
+- Clareza e linguagem: (4/4) × 2,0 = **2,000**.
+- Uso do tempo: (4/4) × 1,5 = **1,500**.
+- Qualidade dos visuais: (3/4) × 1,5 = **1,125**.
+- Respostas às perguntas: (2/4) × 1,5 = **0,750**.
+- Trabalho em equipe: (4/4) × 1,0 = **1,000**.
+
+Somando os resultados:
+
+1,875 + 2,000 + 1,500 + 1,125 + 0,750 + 1,000 = **8,25 pontos em 10**.
+
+### b) Verifique se o roteiro de 10 minutos (1,0; 1,5; 2,0; 2,0; 1,5; 1,5; 0,5 min) soma o tempo. Se a equipe estourar 1 minuto, qual bloco você encurtaria e por quê?
+
+**Resposta:**
+
+Somando os tempos:
+
+1,0 + 1,5 + 2,0 + 2,0 + 1,5 + 1,5 + 0,5 = **10,0 minutos**.
+
+Portanto, o roteiro está dentro do tempo previsto. Se a equipe ultrapassar o limite em 1 minuto, uma opção é encurtar o bloco de **dados e preparação** ou o de **grupos naturais**, mantendo os resultados do teste e as limitações do modelo, que são informações essenciais para a apresentação.
+
+### c) No Canvas previsto × realizado, todas as metas foram atingidas? Aponte a mais frágil e diga o que a equipe deve declarar à plateia.
+
+**Resposta:**
+
+Sim. Todas as metas foram atingidas:
+
+- **Acurácia:** 0,933 ≥ 0,930.
+- **Menor recall por espécie:** 0,900 ≥ 0,900.
+- **R² da regressão:** 0,970 ≥ 0,900.
+
+As metas mais frágeis são a acurácia e o menor recall por espécie, pois foram atingidas com pouca margem. Com uma classificação correta a menos no teste, a acurácia cairia de 28/30 (0,933) para 27/30 (0,900). Da mesma forma, se uma espécie tivesse um acerto a menos, seu recall cairia de 9/10 (0,900) para 8/10 (0,800).
+
+A equipe deve declarar essa limitação à plateia e apresentar também o intervalo de confiança de 95% da acurácia (**0,83 a 1,00**), em vez de informar somente o valor pontual de 0,933. O intervalo é amplo porque o conjunto de teste contém apenas 30 flores.
+
+### d) Responda, como equipe, à pergunta da plateia: "Por que escolheram o modelo mais simples?" Use os números da comparação de modelos (Tabela 13.7).
+
+**Resposta:**
+
+O SVM (busca em grade) apresentou a maior acurácia média, de **0,972 ± 0,026**. Entretanto, a regressão logística obteve **0,958 ± 0,031**, resultado que está dentro da faixa definida pela regra de um desvio-padrão abaixo do melhor modelo:
+
+0,972 − 0,026 = **0,946**.
+
+Como 0,958 é maior que 0,946, a regressão logística atende ao critério. Entre modelos com desempenho dentro dessa faixa, escolhemos o de menor complexidade (nível 1), por ser mais simples de interpretar, manter e justificar aos usuários, além de reduzir a complexidade desnecessária do projeto.
 
 ---
 
 ## Observação final
 
-Este documento reflete o conteúdo encontrado nos materiais enviados. As questões 6 e 7 e as questões 11 a 14 foram atualizadas com base na avaliação AV03. O enunciado da questão 20 também foi localizado na avaliação; falta incorporar as respostas dos itens a, b, c e d.
+Este documento reúne as respostas das questões 1 a 20 com base nos materiais enviados e na avaliação AV03. As questões 6, 7 e 11 a 14 foram completadas a partir dos enunciados da avaliação; as respostas da questão 20 também foram incorporadas.
