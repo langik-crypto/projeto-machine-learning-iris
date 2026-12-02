@@ -7,7 +7,7 @@
 | Questão | Situação no PDF |
 |---|---|
 | 1 a 5 | Com respostas |
-| 6 e 7 | Campos em branco |
+| 6 e 7 | Respondidas com base na avaliação AV03 |
 | 8 a 10 | Com respostas |
 | 11 a 14 | Campos em branco |
 | 15 a 19 | Com respostas |
@@ -231,23 +231,111 @@ Não devemos codificar as espécies como 0, 1 e 2 porque elas não possuem uma o
 
 ## Questão 6
 
-> **Pendente no material de origem:** o PDF apresenta apenas os campos “Letra a) (escreva aqui)”, “Letra b) (escreva aqui)”, “Letra c) (escreva aqui)” e “Letra d) (escreva aqui)”. Não há enunciados nem respostas preenchidas.
+### a) Use a reta simples para prever o comprimento da pétala de flores com larg_petala = 1,0 cm e 2,0 cm. Interprete b1.
 
-- **a)** Enunciado e resposta não constam no PDF.
-- **b)** Enunciado e resposta não constam no PDF.
-- **c)** Enunciado e resposta não constam no PDF.
-- **d)** Enunciado e resposta não constam no PDF.
+**Resposta:**
+
+A fórmula da reta é:
+
+ŷ = b0 + b1x
+
+Substituindo os valores:
+
+- **Para larg_petala = 1,0 cm:**
+
+  ŷ = 1,0657 + 2,2450 × 1 = **3,3107 cm**.
+
+- **Para larg_petala = 2,0 cm:**
+
+  ŷ = 1,0657 + 2,2450 × 2 = **5,5557 cm**.
+
+O coeficiente b1 = 2,2450 indica que, a cada aumento de 1 cm na largura da pétala, o comprimento previsto aumenta, em média, 2,245 cm.
+
+### b) Quanto o MAE caiu, em porcentagem, do modelo 1 para o modelo 3? Todos os modelos superam o baseline e a meta do projeto?
+
+**Resposta:**
+
+O MAE do modelo 1 é 0,431 e o do modelo 3 é 0,174.
+
+Redução percentual:
+
+(0,431 − 0,174) ÷ 0,431 × 100 = 0,257 ÷ 0,431 × 100 = **59,63%**.
+
+Sim. Os três modelos de regressão superam o baseline, pois apresentam MAE e RMSE menores e R² maior. Também atingem a meta do projeto (R² ≥ 0,90):
+
+- **Modelo 1:** R² = 0,907.
+- **Modelo 2:** R² = 0,974.
+- **Modelo 3:** R² = 0,982.
+
+O baseline apresentou R² = −0,002 e não atingiu a meta.
+
+### c) Nos resíduos do modelo 3, a média foi 0,060 cm, o desvio 0,229 cm e o maior erro por falta 0,561 cm. O que a média perto de zero indica? O que um padrão curvo no gráfico de resíduos indicaria?
+
+**Resposta:**
+
+A média dos resíduos próxima de zero indica que, em média, o modelo não apresenta uma tendência expressiva de superestimar ou subestimar os valores reais: os resíduos positivos e negativos tendem a se compensar.
+
+Um padrão curvo no gráfico de resíduos indicaria que existe uma relação não linear não capturada pelo modelo. Isso sugeriria que a reta não representa adequadamente toda a relação entre as variáveis e que outro formato de modelo poderia ser necessário.
+
+### d) No modelo 3, o coeficiente de especie_virginica é 1,886. O que ele significa?
+
+**Resposta:**
+
+Mantendo as demais variáveis constantes, o coeficiente indica que uma flor da categoria virginica tem comprimento de pétala previsto aproximadamente **1,886 cm maior** que o da categoria de referência utilizada na codificação da variável espécie.
 
 ---
 
-## Questão 7
+## Questão 7 — Regressão logística: probabilidade, odds e limiar
 
-> **Pendente no material de origem:** o PDF apresenta apenas os campos “Letra a) (escreva aqui)”, “Letra b) (escreva aqui)”, “Letra c) (escreva aqui)” e “Letra d) (escreva aqui)”. Não há enunciados nem respostas preenchidas.
+### a) A sigmoide é p = 1 / (1 + e^(−z)). Calcule p para z = 0, z = 2 e z = −2 (use e² ≈ 7,389).
 
-- **a)** Enunciado e resposta não constam no PDF.
-- **b)** Enunciado e resposta não constam no PDF.
-- **c)** Enunciado e resposta não constam no PDF.
-- **d)** Enunciado e resposta não constam no PDF.
+**Resposta:**
+
+A fórmula é:
+
+p = 1 ÷ (1 + e^(−z))
+
+- **Para z = 0:**
+
+  p = 1 ÷ (1 + e⁰) = 1 ÷ (1 + 1) = **0,50**.
+
+- **Para z = 2:**
+
+  p = 1 ÷ (1 + e⁻²) = 1 ÷ (1 + 1/7,389) = **0,8808**.
+
+- **Para z = −2:**
+
+  p = 1 ÷ (1 + e²) = 1 ÷ (1 + 7,389) = **0,1192**.
+
+Portanto, as probabilidades são **50%**, **88,08%** e **11,92%**, respectivamente.
+
+### b) Interprete o odds ratio de 17,107 para larg_petala.
+
+**Resposta:**
+
+O odds ratio de 17,107 indica que, para cada aumento de uma unidade na variável padronizada larg_petala (equivalente a um desvio-padrão), as chances de a flor ser classificada como virginica são multiplicadas por aproximadamente **17,107**, mantendo as demais variáveis constantes.
+
+Isso mostra que a largura da pétala tem forte associação com a identificação da espécie virginica pelo modelo.
+
+### c) Com base na tabela, quantas virginicas verdadeiras foram encontradas em cada limiar (0,20; 0,50; 0,80)? Explique o compromisso entre precisão e recall.
+
+**Resposta:**
+
+A quantidade de virginicas verdadeiras identificadas corresponde aos verdadeiros positivos (TP). Podemos obtê-la multiplicando o número de flores previstas como virginica pela precisão:
+
+- **Limiar 0,20:** 15 × 0,67 ≈ **10 verdadeiras**.
+- **Limiar 0,50:** 10 × 0,90 = **9 verdadeiras**.
+- **Limiar 0,80:** 6 × 1,00 = **6 verdadeiras**.
+
+Quando o limiar diminui, o modelo tende a identificar mais casos positivos, aumentando o recall, mas também pode gerar mais falsos positivos e reduzir a precisão. Quando o limiar aumenta, a precisão tende a melhorar, mas o modelo pode deixar de identificar algumas virginicas verdadeiras, reduzindo o recall.
+
+### d) Numa triagem em que deixar passar uma virginica é mais grave que um falso alarme, qual limiar você preferiria? Quem decide o limiar?
+
+**Resposta:**
+
+Eu escolheria o limiar **0,20**, pois ele apresenta recall de 1,00 (100%), identificando as 10 virginicas verdadeiras da validação. Apesar de gerar mais falsos positivos (precisão de 0,67), essa escolha reduz o risco de deixar passar uma flor que realmente pertence à espécie virginica.
+
+O limiar deve ser definido pelos responsáveis pelo projeto, considerando o objetivo da aplicação e o custo de cada tipo de erro. Neste caso, como deixar passar uma virginica é mais grave que gerar um falso alarme, deve-se priorizar um limiar com recall elevado.
 
 ---
 
@@ -635,4 +723,4 @@ Arredondando para uma casa decimal, a nota é **8,8**.
 
 ## Observação final
 
-Este documento reflete o conteúdo encontrado no PDF enviado. Para completar as questões 6, 7 e 11 a 14, é necessário obter os enunciados correspondentes. Para acrescentar uma Questão 20, também será necessário fornecer o enunciado, pois essa questão não aparece numerada no arquivo original.
+Este documento reflete o conteúdo encontrado nos materiais enviados. As questões 6 e 7 foram atualizadas com os enunciados oficiais da avaliação AV03. Para completar as questões 11 a 14, ainda é necessário incorporar as respostas correspondentes. Para acrescentar uma Questão 20, também será necessário fornecer o enunciado, pois essa questão não aparece numerada no arquivo original.
