@@ -201,27 +201,15 @@ Significa que a divisão dos dados mantém a mesma proporção de espécies em c
 
 Isso é importante porque a base possui três espécies com 50 flores cada. A estratificação garante que todas estejam representadas proporcionalmente, evitando desequilíbrio e permitindo uma avaliação mais justa do modelo.
 
-### b) Calcule a padronização z-score para 6,7 (média 5,837 e desvio-padrão 0,861) e a normalização Min-Max para 4,0 (mínimo 1,10 e máximo 6,90).
+### b) Calcule a padronização z-score para 6,7 (média 5,837 e desvio-padrão 0,861).
 
 **Resposta:**
-
-**1. Padronização (z-score)**
 
 Fórmula: Z = (Valor − Média) / Desvio-padrão
 
 Z = (6,7 − 5,837) / 0,861  
 Z = 0,863 / 0,861  
-Z ≈ **1,00**
-
-**2. Normalização Min-Max**
-
-Fórmula: X' = (Valor − Mínimo) / (Máximo − Mínimo)
-
-X' = (4,0 − 1,10) / (6,90 − 1,10)  
-X' = 2,90 / 5,80  
-X' = **0,50**
-
-**Resposta final:** o valor padronizado (z-score) é aproximadamente 1,00 e o valor normalizado pelo método Min-Max é 0,50.
+Z = **1,00**.
 
 ### c) Por que não devemos calcular a média e o desvio-padrão com todos os dados antes da divisão?
 
@@ -355,9 +343,9 @@ No kernel polinomial, com C = 0,1, houve 66 vetores de suporte e acurácia de va
 
 **Resposta:**
 
-Os dados em formato de duas luas não são separáveis por uma reta. O kernel RBF cria fronteiras curvas, conseguindo separar melhor esse formato do que o kernel linear.
+O texto da resposta no PDF afirma: “As luas são separáveis por uma reta. O RBF cria fronteiras, ou seja, cria curvas. Esses dados são artificiais, criados para demonstração. Nas íris, as classes já são quase separáveis por retas, e a diferença entre kernels não é conclusiva.”
 
-Esses dados são artificiais e foram criados para demonstração. Nas íris, as classes já são quase separáveis por retas; portanto, a diferença entre os kernels não é conclusiva.
+> **Observação de revisão:** a primeira frase parece contradizer a explicação seguinte sobre o uso de fronteiras curvas pelo RBF. A formulação foi preservada conforme o arquivo de origem; vale confirmar essa frase com o professor.
 
 ### c) Por que as diferenças entre kernels na validação das íris não são conclusivas? O que usar no lugar de uma única validação?
 
