@@ -1,6 +1,6 @@
 # Apresentação Prévia — Avaliação Final (AV03 · Equipes)
 
-[Voltar ao Início](../README.md) | [Guia Completo da AV03](./README.md) | [Questões 19 e 20](../questoes/questao_19/README.md)
+[Voltar ao Início](../README.md) | [Guia Completo da AV03](./README.md) | [Questões 01 a 20](../questoes/README.md)
 
 Este documento resume, em formato de consulta rápida, o **escopo, o roteiro de 10 minutos e os resultados esperados** para a apresentação da Avaliação AV03.
 
@@ -22,6 +22,9 @@ Este documento resume, em formato de consulta rápida, o **escopo, o roteiro de 
 
 ## 3. Links Rápidos de Apoio
 - [Documento Completo da AV03 (Resultados Esperados e Rubricas)](./README.md)
-- [Gráfico de Comunicação: Confiança × Taxa de Acerto](../graficos/imagens/Figura_19_1.png)
-- [Matriz de Confusão Final](../graficos/imagens/Figura_11_1.png)
-- [Validação Cruzada dos Modelos](../graficos/imagens/Figura_12_2.png)
+- [Distribuição das espécies](../graficos/distribuicao_especies.svg)
+- [Matriz de confusão](../graficos/matriz_confusao.svg)
+- [Comparação dos modelos](../graficos/comparacao_modelos.svg)
+- [Agrupamento K-Means](../graficos/kmeans_grupos_especies.svg)
+- [Variância explicada pela PCA](../graficos/pca_variancia.svg)
+- [Médias das pétalas por espécie](../graficos/medidas_petala_por_especie.svg)

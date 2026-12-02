@@ -1,6 +1,6 @@
 # Questões 1 a 20 — enunciados e respostas
 
-> As respostas foram organizadas com base no PDF fornecido. Foram feitos ajustes de formatação e correções pontuais de ortografia e clareza. Questões sem enunciado ou resposta preenchida no arquivo original estão identificadas como pendentes.
+> Documento de estudo com as respostas das 20 questões, consolidando o notebook de referência e o caderno de avaliação AV03. As questões 6, 7 e 11 a 14 foram completadas com os enunciados da AV03; ajustes de organização e clareza foram feitos sem alterar o conteúdo técnico.
 
 ## Índice
 

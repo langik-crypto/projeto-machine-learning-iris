@@ -8,7 +8,7 @@ Este projeto explora o conjunto de dados Iris (150 observações, três espécie
 
 A base contém 50 observações de cada espécie: setosa, versicolor e virginica. A distribuição é equilibrada, com aproximadamente 33,3% por classe.
 
-![Distribuição das espécies](../images/distribuicao_especies.svg)
+![Distribuição das espécies](../graficos/distribuicao_especies.svg)
 
 ## 3. Comparação de classificadores
 
@@ -24,7 +24,7 @@ A tabela apresenta as acurácias médias de validação cruzada reportadas na an
 | Naive Bayes Gaussiano | 0,947 |
 | k-NN | 0,933 |
 
-![Comparação de modelos](../images/comparacao_modelos.svg)
+![Comparação de modelos](../graficos/comparacao_modelos.svg)
 
 ## 4. Avaliação do modelo final
 
@@ -36,7 +36,7 @@ A regressão logística apresentou acurácia de teste de 0,933 em um conjunto de
 | versicolor | 0 | 9 | 1 |
 | virginica | 0 | 1 | 9 |
 
-![Matriz de confusão](../images/matriz_confusao.svg)
+![Matriz de confusão](../graficos/matriz_confusao.svg)
 
 ## 5. Regressão
 
@@ -50,7 +50,7 @@ Com três grupos, o índice de Rand ajustado (ARI) reportado foi 0,620 e a purez
 
 A variância explicada pelos componentes foi: PC1 = 72,77%, PC2 = 23,03%, PC3 = 3,68% e PC4 = 0,52%. Os dois primeiros componentes acumulam 95,80% da variância.
 
-![Variância explicada pela PCA](../images/pca_variancia.svg)
+![Variância explicada pela PCA](../graficos/pca_variancia.svg)
 
 ## 8. Arquivos de dados
 
