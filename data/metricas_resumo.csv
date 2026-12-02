@@ -1,0 +1,10 @@
+Analise,Metrica,Valor
+Classificacao_logistica,Acuracia_teste,0.933
+Classificacao_logistica,IC95_inferior_bootstrap,0.83
+Classificacao_logistica,IC95_superior_bootstrap,1.00
+Regressao_linear,MAE_cm,0.231
+Regressao_linear,RMSE_cm,0.304
+Regressao_linear,R2,0.970
+KMeans,ARI,0.620
+KMeans,Pureza,0.833
+PCA,Variancia_acumulada_PC1_PC2_pct,95.80
