@@ -9,7 +9,8 @@
 | 1 a 5 | Com respostas |
 | 6 e 7 | Respondidas com base na avaliação AV03 |
 | 8 a 10 | Com respostas |
-| 11 a 14 | Campos em branco |
+| 11 | Respondida com base na avaliação AV03 |
+| 12 a 14 | Campos em branco |
 | 15 a 19 | Com respostas |
 | 20 | Não localizada no PDF |
 
@@ -460,12 +461,63 @@ O resultado é confiável porque o conjunto de teste permaneceu separado durante
 
 ## Questão 11
 
-> **Pendente no material de origem:** o PDF apresenta apenas os campos “Letra a) (escreva aqui)”, “Letra b) (escreva aqui)”, “Letra c) (escreva aqui)” e “Letra d) (escreva aqui)”. Não há enunciados nem respostas preenchidas.
+### a) Para a classe versicolor, determine VP, FN, FP e VN e calcule precisão, recall e F1.
 
-- **a)** Enunciado e resposta não constam no PDF.
-- **b)** Enunciado e resposta não constam no PDF.
-- **c)** Enunciado e resposta não constam no PDF.
-- **d)** Enunciado e resposta não constam no PDF.
+**Resposta:**
+
+Considerando a classe versicolor como positiva e as outras duas espécies como negativas:
+
+- **VP (verdadeiros positivos):** 9.
+- **FN (falsos negativos):** 1.
+- **FP (falsos positivos):** 1.
+- **VN (verdadeiros negativos):** 19.
+
+O VN é 19 porque, entre as 20 flores que não são versicolor, 19 foram corretamente classificadas como não versicolor.
+
+Cálculo das métricas:
+
+- **Precisão:** VP / (VP + FP) = 9 / (9 + 1) = **0,90 (90%)**.
+- **Recall:** VP / (VP + FN) = 9 / (9 + 1) = **0,90 (90%)**.
+- **F1:** 2 × (Precisão × Recall) / (Precisão + Recall) = 2 × (0,90 × 0,90) / 1,80 = **0,90 (90%)**.
+
+### b) Calcule a acurácia global e explique a diferença entre média macro e média ponderada.
+
+**Resposta:**
+
+A acurácia global é a soma dos valores da diagonal principal da matriz de confusão dividida pelo total de flores:
+
+Acurácia = (10 + 9 + 9) / 30 = 28 / 30 = **0,933 (93,3%)**.
+
+A **média macro** calcula a média das métricas de todas as classes, atribuindo o mesmo peso a cada classe. A **média ponderada** considera a quantidade de exemplos de cada classe como peso.
+
+Neste caso, ambas são iguais: para precisão, recall e F1, as métricas por classe são 1,00 para setosa e 0,90 para versicolor e virginica. Como há 10 flores de cada espécie, a média macro e a ponderada resultam em **0,933 (93,3%)**.
+
+### c) A AUC macro (OvR) foi 0,993 para o k-NN e 0,950 para a árvore. O que a AUC mede? Por que ela não depende de um limiar?
+
+**Resposta:**
+
+A AUC mede a capacidade do modelo de distinguir as classes, avaliando a relação entre a taxa de verdadeiros positivos (recall) e a taxa de falsos positivos em diferentes limiares de decisão, por meio da curva ROC.
+
+Ela não depende de um único limiar porque considera o desempenho ao longo de vários valores possíveis de corte.
+
+O k-NN apresentou AUC de **0,993**, enquanto a árvore apresentou **0,950**. Portanto, nesse critério, o k-NN demonstrou maior capacidade de discriminação entre as classes.
+
+### d) Com custo 5 por FN e 1 por FP, calcule o custo total nos limiares 0,50 (2 FN e 1 FP) e 0,70 (6 FN e 0 FP). Qual é o limiar teórico FP/(FP + FN)?
+
+**Resposta:**
+
+O custo total é calculado multiplicando a quantidade de cada tipo de erro pelo seu respectivo custo:
+
+- **Limiar 0,50:** 5 × 2 FN + 1 × 1 FP = 10 + 1 = **11**.
+- **Limiar 0,70:** 5 × 6 FN + 1 × 0 FP = 30 + 0 = **30**.
+
+Para calcular o limiar teórico, utilizamos os custos dos erros:
+
+Limiar = custo do FP / (custo do FP + custo do FN)
+
+Limiar = 1 / (1 + 5) = 1 / 6 = **0,167 (16,7%)**.
+
+Esse valor indica que, como o falso negativo é mais caro, o limiar teórico deve ser mais baixo para reduzir a chance de deixar passar uma virginica.
 
 ---
 
