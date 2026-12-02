@@ -4,20 +4,33 @@
 
 ## Índice
 
-| Questão | Situação no PDF |
-|---|---|
-| 1 a 5 | Com respostas |
-| 6 e 7 | Respondidas com base na avaliação AV03 |
-| 8 a 10 | Com respostas |
-| 11 | Respondida com base na avaliação AV03 |
-| 12 | Respondida com base na avaliação AV03 |
-| 13 | Respondida com base na avaliação AV03 |
-| 14 | Respondida com base na avaliação AV03 |
-| 15 a 19 | Com respostas |
-| 20 | Não localizada no PDF |
+| Questão | Tema | Situação |
+|---|---|---|
+| [01](#questao-01) | Fundamentos, regra manual e árvore | Respondida |
+| [02](#questao-02) | Canvas e vazamento de dados | Respondida |
+| [03](#questao-03) | Dicionário de dados e EDA | Respondida |
+| [04](#questao-04) | Qualidade dos dados | Respondida |
+| [05](#questao-05) | Escala, codificação e pipeline | Respondida |
+| [06](#questao-06) | Regressão linear | Respondida |
+| [07](#questao-07) | Regressão logística | Respondida |
+| [08](#questao-08) | k-NN e árvore de decisão | Respondida |
+| [09](#questao-09) | Random Forest | Respondida |
+| [10](#questao-10) | SVM, kernels e parâmetro C | Respondida |
+| [11](#questao-11) | Métricas de classificação, matriz de confusão e AUC | Respondida |
+| [12](#questao-12) | Métricas de regressão e validação cruzada | Respondida |
+| [13](#questao-13) | Overfitting e regularização | Respondida |
+| [14](#questao-14) | K-Means por dentro | Respondida |
+| [15](#questao-15) | Escolha de k e interpretação dos clusters | Respondida |
+| [16](#questao-16) | Hierárquico e DBSCAN | Respondida |
+| [17](#questao-17) | PCA e t-SNE | Respondida |
+| [18](#questao-18) | Reprodutibilidade, interpretabilidade e análise de erros | Respondida |
+| [19](#questao-19) | Comunicação de resultados | Respondida |
+| [20](#questao-20) | Apresentação final e Canvas previsto × realizado | Respostas pendentes |
 
+> Clique no número da questão para ir diretamente à respectiva seção.
 ---
 
+<a id="questao-01"></a>
 ## Questão 1
 
 ### a) Classifique cada pergunta do projeto como classificação, regressão, agrupamento ou redução de dimensionalidade.
@@ -58,6 +71,7 @@ Porque o desempenho nos dados usados para criar a regra pode ser otimista: a reg
 
 ---
 
+<a id="questao-02"></a>
 ## Questão 2
 
 ### a) O modelo apresenta vazamento de dados (data leakage)? Explique.
@@ -98,6 +112,7 @@ Portanto, são permitidos no máximo **dois erros no total**. Para manter recall
 
 ---
 
+<a id="questao-03"></a>
 ## Questão 3
 
 ### a) Qual medida separa melhor a espécie setosa das demais? Justifique.
@@ -138,6 +153,7 @@ Isso indica que essas duas espécies possuem características mais semelhantes, 
 
 ---
 
+<a id="questao-04"></a>
 ## Questão 4
 
 ### a) Calcule os limites para identificação de candidatos a outliers usando Q1 = 2,80 e Q3 = 3,30.
@@ -194,6 +210,7 @@ Assim, o total passou a ser de **14 células ausentes (12 + 2)**.
 
 ---
 
+<a id="questao-05"></a>
 ## Questão 5
 
 ### a) O que significa estratificar a divisão dos dados e por que isso é importante?
@@ -232,6 +249,7 @@ Não devemos codificar as espécies como 0, 1 e 2 porque elas não possuem uma o
 
 ---
 
+<a id="questao-06"></a>
 ## Questão 6
 
 ### a) Use a reta simples para prever o comprimento da pétala de flores com larg_petala = 1,0 cm e 2,0 cm. Interprete b1.
@@ -288,6 +306,7 @@ Mantendo as demais variáveis constantes, o coeficiente indica que uma flor da c
 
 ---
 
+<a id="questao-07"></a>
 ## Questão 7 — Regressão logística: probabilidade, odds e limiar
 
 ### a) A sigmoide é p = 1 / (1 + e^(−z)). Calcule p para z = 0, z = 2 e z = −2 (use e² ≈ 7,389).
@@ -342,6 +361,7 @@ O limiar deve ser definido pelos responsáveis pelo projeto, considerando o obje
 
 ---
 
+<a id="questao-08"></a>
 ## Questão 8
 
 ### a) Por que k = 1 tem acurácia 1,000 no treino e só 0,900 na validação? Por que o k-NN exige padronizar as medidas e a árvore não?
@@ -381,6 +401,7 @@ A medida larg_sepala não foi usada (importância 0). Isso é coerente com a an�
 
 ---
 
+<a id="questao-09"></a>
 ## Questão 9
 
 ### a) Como a Random Forest é construída e por que ela é mais estável que uma árvore sozinha?
@@ -417,6 +438,7 @@ As duas medidas da pétala são correlacionadas e dividem a importância entre s
 
 ---
 
+<a id="questao-10"></a>
 ## Questão 10
 
 ### a) O que o parâmetro C controla? Use o número de vetores de suporte e as acurácias das linhas poly para ilustrar.
@@ -461,6 +483,7 @@ O resultado é confiável porque o conjunto de teste permaneceu separado durante
 
 ---
 
+<a id="questao-11"></a>
 ## Questão 11
 
 ### a) Para a classe versicolor, determine VP, FN, FP e VN e calcule precisão, recall e F1.
@@ -523,6 +546,7 @@ Esse valor indica que, como o falso negativo é mais caro, o limiar teórico dev
 
 ---
 
+<a id="questao-12"></a>
 ## Questão 12
 
 ### a) Com os cinco erros mostrados, calcule o MAE e o RMSE dessas cinco flores. Por que o RMSE é maior que o MAE?
@@ -591,6 +615,7 @@ Assim, cada dobra contém 24 flores para validação e as outras 96 são utiliza
 
 ---
 
+<a id="questao-13"></a>
 ## Questão 13
 
 ### a) Diagnostique as profundidades 1 e 6 (underfitting, equilíbrio ou overfitting) e calcule a distância treino − validação de cada uma.
@@ -634,6 +659,7 @@ O conjunto de teste deve ser aberto apenas uma vez para evitar vazamento de dado
 
 ---
 
+<a id="questao-14"></a>
 ## Questão 14
 
 ### a) Descreva os passos do algoritmo K-Means implementado no notebook.
@@ -671,6 +697,7 @@ A variável espécie só é utilizada no final porque o K-Means é um algoritmo 
 
 ---
 
+<a id="questao-15"></a>
 ## Questão 15
 
 ### a) Qual k a silhueta aponta como o melhor? Por que o notebook escolheu k = 3? Qual a lição?
@@ -710,6 +737,7 @@ A regra geral é: **padronize, mas confira os resultados**. Não existe uma rece
 
 ---
 
+<a id="questao-16"></a>
 ## Questão 16
 
 ### a) Por que a ligação single teve a maior silhueta (0,503) mesmo sendo a pior na prática? O que o dendrograma mostra?
@@ -748,6 +776,7 @@ A escolha deve considerar o formato esperado dos grupos, o tamanho da base e a n
 
 ---
 
+<a id="questao-17"></a>
 ## Questão 17
 
 ### a) Quantos componentes são necessários para manter pelo menos 99% da variância? O que se perde ao resumir as quatro medidas em dois componentes?
@@ -787,6 +816,7 @@ Métodos baseados em distância, como k-NN, K-Means e DBSCAN, podem perder quali
 
 ---
 
+<a id="questao-18"></a>
 ## Questão 18
 
 ### a) Quantos valores distintos de acurácia aparecem sem semente e com semente? Por que fixar a semente é indispensável para reproduzir um resultado?
@@ -837,6 +867,7 @@ Os cinco erros estão no par versicolor/virginica; não houve erro na setosa. A 
 
 ---
 
+<a id="questao-19"></a>
 ## Questão 19
 
 ### a) A partir da tabela, calcule o total de flores, de acertos e de erros e a acurácia geral. Em quais faixas estão os erros?
@@ -879,17 +910,18 @@ Arredondando para uma casa decimal, a nota é **8,8**.
 
 ---
 
+<a id="questao-20"></a>
 ## Questão 20
 
-> **Não localizada no material de origem:** o PDF apresenta a Aula 20 com roteiro de apresentação final, perguntas prováveis da banca e rubrica de avaliação, mas não contém uma seção numerada como “Questão 20” com letras a, b, c e d.
+> **Enunciado localizado na avaliação AV03:** a questão aborda a apresentação final e o Canvas previsto × realizado. As respostas dos itens ainda não foram incorporadas a este documento.
 
-- **a)** Não há enunciado de Questão 20 no PDF.
-- **b)** Não há enunciado de Questão 20 no PDF.
-- **c)** Não há enunciado de Questão 20 no PDF.
-- **d)** Não há enunciado de Questão 20 no PDF.
+- **a)** Resposta pendente.
+- **b)** Resposta pendente.
+- **c)** Resposta pendente.
+- **d)** Resposta pendente.
 
 ---
 
 ## Observação final
 
-Este documento reflete o conteúdo encontrado nos materiais enviados. As questões 6 e 7 foram atualizadas com os enunciados oficiais da avaliação AV03. Para completar as questões 11 a 14, ainda é necessário incorporar as respostas correspondentes. Para acrescentar uma Questão 20, também será necessário fornecer o enunciado, pois essa questão não aparece numerada no arquivo original.
+Este documento reflete o conteúdo encontrado nos materiais enviados. As questões 6 e 7 e as questões 11 a 14 foram atualizadas com base na avaliação AV03. O enunciado da questão 20 também foi localizado na avaliação; falta incorporar as respostas dos itens a, b, c e d.
