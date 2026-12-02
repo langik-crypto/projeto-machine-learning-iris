@@ -10,7 +10,8 @@
 | 6 e 7 | Respondidas com base na avaliação AV03 |
 | 8 a 10 | Com respostas |
 | 11 | Respondida com base na avaliação AV03 |
-| 12 a 14 | Campos em branco |
+| 12 | Respondida com base na avaliação AV03 |
+| 13 e 14 | Campos em branco |
 | 15 a 19 | Com respostas |
 | 20 | Não localizada no PDF |
 
@@ -523,12 +524,69 @@ Esse valor indica que, como o falso negativo é mais caro, o limiar teórico dev
 
 ## Questão 12
 
-> **Pendente no material de origem:** o PDF apresenta apenas os campos “Letra a) (escreva aqui)”, “Letra b) (escreva aqui)”, “Letra c) (escreva aqui)” e “Letra d) (escreva aqui)”. Não há enunciados nem respostas preenchidas.
+### a) Com os cinco erros mostrados, calcule o MAE e o RMSE dessas cinco flores. Por que o RMSE é maior que o MAE?
 
-- **a)** Enunciado e resposta não constam no PDF.
-- **b)** Enunciado e resposta não constam no PDF.
-- **c)** Enunciado e resposta não constam no PDF.
-- **d)** Enunciado e resposta não constam no PDF.
+**Resposta:**
+
+Os erros são: −0,161; 0,001; 0,028; −0,274; 0,012.
+
+**Cálculo do MAE:**
+
+MAE = (|−0,161| + |0,001| + |0,028| + |−0,274| + |0,012|) / 5
+
+MAE = (0,161 + 0,001 + 0,028 + 0,274 + 0,012) / 5
+
+MAE = 0,476 / 5 = **0,0952 cm**.
+
+**Cálculo do RMSE:**
+
+RMSE = √[(−0,161)² + (0,001)² + (0,028)² + (−0,274)² + (0,012)²] / 5
+
+RMSE = √(0,101926 / 5)
+
+RMSE = √0,0203852 ≈ **0,1428 cm**.
+
+O RMSE é maior que o MAE porque eleva os erros ao quadrado antes de calcular a média, dando peso maior aos erros de maior magnitude.
+
+### b) Interprete R² = 0,982 e explique como ele é calculado a partir das somas de quadrados.
+
+**Resposta:**
+
+O R² = 0,982 indica que o modelo explica **98,2% da variação** dos valores reais em relação à média. Os 1,8% restantes não são explicados pelo modelo.
+
+Ele é calculado pela relação entre a soma dos quadrados dos resíduos (SQres) e a soma total dos quadrados (SQtot):
+
+R² = 1 − (SQres / SQtot).
+
+Isso indica um excelente ajuste do modelo aos dados avaliados.
+
+### c) Na tabela, a acurácia do k-NN variou de 0,833 a 1,000. Quantas flores a mais ou a menos isso representa em 30? Que lição o notebook tira?
+
+**Resposta:**
+
+A diferença entre as acurácias é:
+
+1,000 − 0,833 = 0,167.
+
+Em um conjunto de 30 flores:
+
+0,167 × 30 ≈ **5 flores**.
+
+Portanto, essa variação representa aproximadamente cinco flores classificadas corretamente a mais ou a menos, dependendo da divisão dos dados.
+
+Isso mostra que, em conjuntos pequenos, poucas classificações podem alterar significativamente a acurácia. Por isso, não devemos confiar em apenas uma divisão de treino e validação; a validação cruzada fornece uma avaliação mais estável.
+
+### d) Na validação cruzada de 5 dobras (120 flores), a logística teve acurácia média 0,958 (desvio 0,029) e o k-NN 0,925 (desvio 0,019); na validação única, o k-NN tinha 0,967. O que isso mostra? Quantas flores há em cada dobra?
+
+**Resposta:**
+
+Isso mostra que o resultado de uma única divisão pode ser diferente do desempenho médio obtido na validação cruzada. Embora o k-NN tenha alcançado 0,967 na validação única, sua média na validação cruzada foi 0,925. A regressão logística apresentou média maior, de 0,958.
+
+Na validação cruzada de 5 dobras, as 120 flores são divididas em cinco partes:
+
+120 ÷ 5 = **24 flores por dobra**.
+
+Assim, cada dobra contém 24 flores para validação e as outras 96 são utilizadas para treinamento naquela rodada.
 
 ---
 
