@@ -1,0 +1,650 @@
+# Questões 1 a 20 — enunciados e respostas
+
+> As respostas foram organizadas com base no PDF fornecido. Foram feitos ajustes de formatação e correções pontuais de ortografia e clareza. Questões sem enunciado ou resposta preenchida no arquivo original estão identificadas como pendentes.
+
+## Índice
+
+| Questão | Situação no PDF |
+|---|---|
+| 1 a 5 | Com respostas |
+| 6 e 7 | Campos em branco |
+| 8 a 10 | Com respostas |
+| 11 a 14 | Campos em branco |
+| 15 a 19 | Com respostas |
+| 20 | Não localizada no PDF |
+
+---
+
+## Questão 1
+
+### a) Classifique cada pergunta do projeto como classificação, regressão, agrupamento ou redução de dimensionalidade.
+
+(i) Qual é a espécie desta flor?  
+(ii) Qual é o comprimento da pétala?  
+(iii) Existem grupos naturais de flores?  
+(iv) Como resumir quatro medidas em duas para desenhar um gráfico?
+
+**Resposta:**
+
+- **(i) Classificação (supervisionado):** a resposta é uma categoria.
+- **(ii) Regressão (supervisionado):** a resposta é um número em centímetros.
+- **(iii) Agrupamento (não supervisionado):** não há resposta conhecida.
+- **(iv) Redução de dimensionalidade (não supervisionado):** as quatro medidas são resumidas em menos variáveis para facilitar a visualização.
+
+### b) A regra manual obteve acurácia de 0,960 e a árvore 0,907. Por que não se pode concluir que a regra manual é melhor?
+
+**Resposta:**
+
+A regra manual foi escrita olhando os gráficos da base inteira, inclusive da metade B. Portanto, ela já tinha “visto” os dados de conferência, o que torna sua nota otimista e caracteriza um tipo sutil de vazamento de dados.
+
+A árvore só utilizou a metade A, então sua nota é uma avaliação mais honesta. A comparação justa exige que ambas as regras sejam criadas sem olhar a metade de conferência.
+
+### c) Aplique as regras da árvore às flores com comprimento da pétala igual a 1,8 cm, 4,6 cm e 5,3 cm. Qual espécie a árvore prevê para cada uma?
+
+**Resposta:**
+
+- **1,8 cm:** como 1,8 ≤ 2,70, a previsão é **setosa**.
+- **4,6 cm:** é maior que 2,70 e menor ou igual a 4,95; a previsão é **versicolor**.
+- **5,3 cm:** como 5,3 > 4,95, a previsão é **virginica**.
+
+### d) Por que é preciso medir o desempenho em dados que não foram usados para criar a regra?
+
+**Resposta:**
+
+Porque o desempenho nos dados usados para criar a regra pode ser otimista: a regra pode ter “decorado” esses casos. Somente dados novos mostram se ela consegue generalizar.
+
+---
+
+## Questão 2
+
+### a) O modelo apresenta vazamento de dados (data leakage)? Explique.
+
+**Resposta:**
+
+Sim. O modelo apresenta vazamento de dados, pois o campo codigo_etiqueta só é criado depois que o botânico identifica a espécie. Portanto, essa informação não estaria disponível no momento da previsão em campo.
+
+A pergunta de verificação é: essa informação estaria disponível antes de identificar a espécie e realizar a previsão?
+
+### b) Classifique as variáveis como vazamento ou não: (A) larg_sepala; (B) especie_confirmada_pelo_botanico; (C) comp_sepala.
+
+**Resposta:**
+
+- **(A) larg_sepala:** não é vazamento, pois é uma medida física da flor que pode ser coletada antes da identificação da espécie.
+- **(B) especie_confirmada_pelo_botanico:** é vazamento, pois contém a resposta correta da identificação, que só estaria disponível depois da avaliação do botânico.
+- **(C) comp_sepala:** não é vazamento, pois também é uma medida física que pode ser obtida antes da previsão.
+
+### c) Quantos erros são permitidos para atingir acurácia mínima de 0,93 em um teste com 30 flores e recall mínimo de 0,90 em cada espécie?
+
+**Resposta:**
+
+O modelo precisa acertar pelo menos 28 das 30 flores:
+
+28 ÷ 30 = **0,933 (93,3%)**.
+
+Portanto, são permitidos no máximo **dois erros no total**. Para manter recall igual ou superior a 0,90 em cada espécie, cada espécie possui 10 flores no teste e precisa ter pelo menos nove acertos. Assim, é permitido no máximo **um erro por espécie**.
+
+### d) Quais critérios definem o sucesso do modelo?
+
+**Resposta:**
+
+- **Métricas:** acurácia mínima de 0,93 e recall mínimo de 0,90 para cada espécie.
+- **Baseline:** acurácia de 0,333 (33,3%), utilizando a previsão da espécie mais frequente.
+- **Meta:** acurácia igual ou superior a 0,93 e recall igual ou superior a 0,90 por espécie.
+- **Conjunto de avaliação:** teste final com 30 flores, sendo 10 de cada espécie, sem utilização desses dados durante o treinamento.
+- **Regressão:** meta adicional de R² igual ou superior a 0,90 no conjunto de teste correspondente.
+
+---
+
+## Questão 3
+
+### a) Qual medida separa melhor a espécie setosa das demais? Justifique.
+
+**Resposta:**
+
+A medida comprimento da pétala (comp_petala) separa melhor a espécie setosa das demais, pois apresenta diferenças maiores entre as médias das espécies em comparação com os desvios-padrão.
+
+A média da setosa é 1,46 cm, enquanto a versicolor apresenta 4,26 cm e a virginica 5,55 cm. Os desvios-padrão são relativamente pequenos (0,17; 0,47 e 0,55), indicando pouca sobreposição entre as distribuições.
+
+Portanto, o comprimento da pétala é uma medida mais eficiente para diferenciar a setosa das outras espécies.
+
+### b) Uma correlação de 0,96 entre duas medidas significa que uma causa a outra?
+
+**Resposta:**
+
+Não. Uma correlação de 0,96 indica uma forte relação positiva entre as duas medidas, mas não significa que uma causa a outra.
+
+Parte dessa correlação acontece porque as espécies possuem tamanhos de pétalas diferentes. Por exemplo, a setosa apresenta médias de 1,46 cm de comprimento e 0,24 cm de largura, enquanto a virginica apresenta 5,55 cm e 2,03 cm, respectivamente.
+
+Assim, a diferença entre as espécies contribui para a correlação observada, mas não comprova uma relação de causa e efeito.
+
+### c) O que foi identificado na comparação entre o arquivo iris.csv e a versão do scikit-learn? Qual cuidado deve ser tomado?
+
+**Resposta:**
+
+O notebook identificou diferenças nas linhas 36 e 39 entre o arquivo iris.csv e a versão do scikit-learn. A versão do scikit-learn apresenta correções em registros que continham erros de digitação na cópia do UCI.
+
+O projeto deve registrar a origem dos dados, a versão utilizada e as correções realizadas, mantendo a documentação dessas alterações. O risco é trabalhar com dados incorretos ou realizar alterações sem documentá-las, comprometendo a confiabilidade, a reprodução e a comparação dos resultados.
+
+### d) Quais espécies apresentam maior sobreposição nas distribuições das medidas?
+
+**Resposta:**
+
+As espécies versicolor e virginica apresentam maior sobreposição nas distribuições das medidas, principalmente nas medidas da sépala e também nas medidas da pétala.
+
+Isso indica que essas duas espécies possuem características mais semelhantes, dificultando sua diferenciação pelo modelo e aumentando a possibilidade de erros de classificação entre elas.
+
+---
+
+## Questão 4
+
+### a) Calcule os limites para identificação de candidatos a outliers usando Q1 = 2,80 e Q3 = 3,30.
+
+**Resposta:**
+
+Dados:
+
+- Q1 = 2,80
+- Q3 = 3,30
+- IQR = Q3 − Q1 = 3,30 − 2,80 = 0,50
+
+Cálculo dos limites:
+
+- **Limite inferior:** 2,80 − (1,5 × 0,50) = **2,05 cm**.
+- **Limite superior:** 3,30 + (1,5 × 0,50) = **4,05 cm**.
+
+Portanto, os dois valores são candidatos a outliers:
+
+- 4,4 cm está acima do limite superior de 4,05 cm.
+- 2,0 cm está abaixo do limite inferior de 2,05 cm.
+
+### b) Por que os outliers e as três linhas duplicadas foram mantidos?
+
+**Resposta:**
+
+Os outliers foram mantidos porque, apesar de serem valores fora dos limites do IQR, representam variações naturais das espécies, e não erros de medição.
+
+As três linhas duplicadas também foram mantidas porque flores diferentes podem apresentar exatamente as mesmas medidas, principalmente porque os valores foram registrados com apenas uma casa decimal. Portanto, duplicidade não significa necessariamente erro.
+
+### c) Qual a ordem das estratégias de imputação, considerando o RMSE do menor para o maior erro?
+
+**Resposta:**
+
+| Ordem | Estratégia | RMSE (cm) |
+|---:|---|---:|
+| 1 | k-NN (5 vizinhos) | 0,211 |
+| 2 | Regressão iterativa | 0,261 |
+| 3 | Média dentro da espécie | 0,322 |
+| 4 | Média da coluna | 0,946 |
+| 5 | Mediana da coluna | 1,010 |
+
+As estratégias que utilizam informações de outras medidas e da espécie conseguem estimar melhor os valores ausentes.
+
+As médias, medianas e os vizinhos devem ser calculados somente com os dados de treino para evitar vazamento de dados (data leakage), impedindo que informações do conjunto de teste influenciem o treinamento do modelo.
+
+### d) Por que o total de células ausentes passou a ser 14?
+
+**Resposta:**
+
+Porque a base já possuía 12 células ausentes artificiais e, durante a limpeza, foram identificados mais dois valores impossíveis, que também foram convertidos para NaN.
+
+Assim, o total passou a ser de **14 células ausentes (12 + 2)**.
+
+---
+
+## Questão 5
+
+### a) O que significa estratificar a divisão dos dados e por que isso é importante?
+
+**Resposta:**
+
+Significa que a divisão dos dados mantém a mesma proporção de espécies em cada conjunto (treino, validação e teste).
+
+Isso é importante porque a base possui três espécies com 50 flores cada. A estratificação garante que todas estejam representadas proporcionalmente, evitando desequilíbrio e permitindo uma avaliação mais justa do modelo.
+
+### b) Calcule a padronização z-score para 6,7 (média 5,837 e desvio-padrão 0,861) e a normalização Min-Max para 4,0 (mínimo 1,10 e máximo 6,90).
+
+**Resposta:**
+
+**1. Padronização (z-score)**
+
+Fórmula: Z = (Valor − Média) / Desvio-padrão
+
+Z = (6,7 − 5,837) / 0,861  
+Z = 0,863 / 0,861  
+Z ≈ **1,00**
+
+**2. Normalização Min-Max**
+
+Fórmula: X' = (Valor − Mínimo) / (Máximo − Mínimo)
+
+X' = (4,0 − 1,10) / (6,90 − 1,10)  
+X' = 2,90 / 5,80  
+X' = **0,50**
+
+**Resposta final:** o valor padronizado (z-score) é aproximadamente 1,00 e o valor normalizado pelo método Min-Max é 0,50.
+
+### c) Por que não devemos calcular a média e o desvio-padrão com todos os dados antes da divisão?
+
+**Resposta:**
+
+Porque utilizar todos os dados, incluindo validação e teste, causaria vazamento de dados (data leakage), permitindo que informações dos conjuntos de avaliação influenciassem o treinamento.
+
+O Pipeline garante isso porque aprende os parâmetros de pré-processamento somente com os dados de treino e depois aplica as mesmas transformações aos conjuntos de validação, teste e aos novos dados, sem recalcular os parâmetros.
+
+### d) Por que o OneHotEncoder com drop="first" gera duas colunas? Por que não usar códigos 0, 1 e 2 para as espécies?
+
+**Resposta:**
+
+Gera duas colunas, pois a opção drop="first" remove uma das três categorias para evitar redundância.
+
+Não devemos codificar as espécies como 0, 1 e 2 porque elas não possuem uma ordem natural. Essa codificação poderia fazer o modelo interpretar que existe uma relação hierárquica ou numérica entre as espécies, o que não é verdadeiro.
+
+---
+
+## Questão 6
+
+> **Pendente no material de origem:** o PDF apresenta apenas os campos “Letra a) (escreva aqui)”, “Letra b) (escreva aqui)”, “Letra c) (escreva aqui)” e “Letra d) (escreva aqui)”. Não há enunciados nem respostas preenchidas.
+
+- **a)** Enunciado e resposta não constam no PDF.
+- **b)** Enunciado e resposta não constam no PDF.
+- **c)** Enunciado e resposta não constam no PDF.
+- **d)** Enunciado e resposta não constam no PDF.
+
+---
+
+## Questão 7
+
+> **Pendente no material de origem:** o PDF apresenta apenas os campos “Letra a) (escreva aqui)”, “Letra b) (escreva aqui)”, “Letra c) (escreva aqui)” e “Letra d) (escreva aqui)”. Não há enunciados nem respostas preenchidas.
+
+- **a)** Enunciado e resposta não constam no PDF.
+- **b)** Enunciado e resposta não constam no PDF.
+- **c)** Enunciado e resposta não constam no PDF.
+- **d)** Enunciado e resposta não constam no PDF.
+
+---
+
+## Questão 8
+
+### a) Por que k = 1 tem acurácia 1,000 no treino e só 0,900 na validação? Por que o k-NN exige padronizar as medidas e a árvore não?
+
+**Resposta:**
+
+- Com k = 1, cada ponto de treino é o seu próprio vizinho mais próximo: acerta 100% do treino e decora o ruído (overfitting). Com k maior, a decisão é suavizada.
+- O k-NN usa distâncias: uma medida de escala maior dominaria o cálculo.
+- A árvore compara cada variável com um limite, de forma independente: a escala não altera as divisões.
+
+### b) Calcule o Gini da raiz, dos filhos e o Gini ponderado.
+
+**Resposta:**
+
+- **Raiz:** 1 − 3 × (1/3)² = **0,667**.
+- **Filho esquerdo (somente setosa):** **0**.
+- **Filho direito (30 versicolor e 30 virginica):** 1 − 2 × (1/2)² = **0,500**.
+- **Gini ponderado:** (30 × 0 + 60 × 0,5) / 90 = **0,333**.
+
+A divisão reduziu a impureza de 0,667 para 0,333.
+
+### c) Classifique as flores X, Y e Z pelas regras da árvore.
+
+**Resposta:**
+
+- **X:** comp_petala = 4,0; larg_petala = 1,3; comp_sepala = 5,6. Como 4,0 > 2,45, 1,3 ≤ 1,65 e 4,0 ≤ 5,00, a previsão é **versicolor**.
+- **Y:** comp_petala = 5,2; larg_petala = 1,5; comp_sepala = 6,5. Como 5,2 > 2,45, 1,5 ≤ 1,65, 5,2 > 5,00 e 6,5 > 6,15, a previsão é **virginica**.
+- **Z:** comp_petala = 5,0; larg_petala = 1,9; comp_sepala = 6,0. Como 5,0 > 2,45 e 1,9 > 1,65, a previsão é **virginica**.
+
+### d) O que as importâncias da árvore dizem sobre o uso das medidas?
+
+**Resposta:**
+
+A árvore decide quase só com as medidas da pétala: comp_petala possui importância 0,516 e larg_petala 0,468. Juntas, representam 98,4% da importância.
+
+A medida larg_sepala não foi usada (importância 0). Isso é coerente com a análise exploratória, pois a sépala separa pouco as espécies.
+
+---
+
+## Questão 9
+
+### a) Como a Random Forest é construída e por que ela é mais estável que uma árvore sozinha?
+
+**Resposta:**
+
+Cada árvore é treinada em uma amostra bootstrap (sorteio com reposição) e, em cada divisão, considera apenas um subconjunto aleatório de variáveis. A previsão final é feita pela votação das árvores.
+
+Árvores sozinhas variam muito: a acurácia foi de 0,767 a 0,967, com amplitude de 0,200. A votação cancela erros que não são compartilhados. A floresta teve acurácia de 0,933, acima da média das árvores (0,911) e sem o risco de depender de uma árvore ruim.
+
+### b) O que é a acurácia OOB e por que ela é útil? Qual fração aproximada das amostras fica fora de cada bootstrap?
+
+**Resposta:**
+
+Cada árvore não vê, em média, cerca de **36,8%** das amostras (e⁻¹). Essas amostras “fora da sacola” (out-of-bag) servem como validação interna.
+
+A OOB (0,978) estima o desempenho usando somente o treino, sem gastar a validação nem o teste.
+
+### c) Na regressão, a floresta (R² 0,983) mal supera a regressão linear (0,982). Qual modelo você escolheria e por quê? Qual limitação da floresta de regressão é mencionada?
+
+**Resposta:**
+
+A regressão linear, pois apresenta desempenho praticamente igual, é mais simples e fácil de explicar (regra da simplicidade).
+
+A floresta não extrapola: nunca prevê um valor fora da faixa vista no treino.
+
+### d) A importância de larg_petala (0,440) tem desvio de 0,356 entre as árvores. O que esse desvio alto indica?
+
+**Resposta:**
+
+Indica que a importância varia muito em cada árvore, dependendo das variáveis sorteadas e das amostras utilizadas.
+
+As duas medidas da pétala são correlacionadas e dividem a importância entre si. Por isso, a média é mais confiável que o valor de uma árvore isolada.
+
+---
+
+## Questão 10
+
+### a) O que o parâmetro C controla? Use o número de vetores de suporte e as acurácias das linhas poly para ilustrar.
+
+**Resposta:**
+
+O parâmetro C controla a penalidade por erros no treino.
+
+- **C pequeno:** permite mais erros, gera uma margem mais larga e tende a produzir um modelo mais simples.
+- **C grande:** penaliza mais os erros e tenta ajustar melhor os dados de treino, aumentando o risco de overfitting.
+
+No kernel polinomial, com C = 0,1, houve 66 vetores de suporte e acurácia de validação de 0,800. Com C = 10 e C = 100, houve 20 e 12 vetores de suporte, respectivamente, e a acurácia de validação foi 0,967.
+
+### b) Por que o kernel RBF superou o linear nos dados em formato de lua? Por que esses dados não provam que o RBF é melhor para as íris?
+
+**Resposta:**
+
+Os dados em formato de duas luas não são separáveis por uma reta. O kernel RBF cria fronteiras curvas, conseguindo separar melhor esse formato do que o kernel linear.
+
+Esses dados são artificiais e foram criados para demonstração. Nas íris, as classes já são quase separáveis por retas; portanto, a diferença entre os kernels não é conclusiva.
+
+### c) Por que as diferenças entre kernels na validação das íris não são conclusivas? O que usar no lugar de uma única validação?
+
+**Resposta:**
+
+A validação tem apenas 30 flores: uma flor muda a acurácia em 3,3 pontos percentuais. A diferença de 0,967 para 0,933 corresponde a apenas uma flor.
+
+Deve-se utilizar **validação cruzada**, que é mais estável do que uma única divisão entre treino e validação.
+
+### d) Liste os passos do fluxo da prova prática simulada (Wine) e explique por que o resultado 0,972 no teste é confiável.
+
+**Resposta:**
+
+1. Separar os dados em treino, validação e teste.
+2. Calcular o baseline (0,389).
+3. Montar os pipelines com o pré-processamento e a escala necessários.
+4. Comparar os modelos na validação.
+5. Escolher o modelo com melhor resultado na validação.
+6. Abrir o conjunto de teste uma única vez.
+
+O resultado é confiável porque o conjunto de teste permaneceu separado durante as escolhas e o pré-processamento foi ajustado somente com os dados de treino. O teste foi utilizado apenas na avaliação final.
+
+---
+
+## Questão 11
+
+> **Pendente no material de origem:** o PDF apresenta apenas os campos “Letra a) (escreva aqui)”, “Letra b) (escreva aqui)”, “Letra c) (escreva aqui)” e “Letra d) (escreva aqui)”. Não há enunciados nem respostas preenchidas.
+
+- **a)** Enunciado e resposta não constam no PDF.
+- **b)** Enunciado e resposta não constam no PDF.
+- **c)** Enunciado e resposta não constam no PDF.
+- **d)** Enunciado e resposta não constam no PDF.
+
+---
+
+## Questão 12
+
+> **Pendente no material de origem:** o PDF apresenta apenas os campos “Letra a) (escreva aqui)”, “Letra b) (escreva aqui)”, “Letra c) (escreva aqui)” e “Letra d) (escreva aqui)”. Não há enunciados nem respostas preenchidas.
+
+- **a)** Enunciado e resposta não constam no PDF.
+- **b)** Enunciado e resposta não constam no PDF.
+- **c)** Enunciado e resposta não constam no PDF.
+- **d)** Enunciado e resposta não constam no PDF.
+
+---
+
+## Questão 13
+
+> **Pendente no material de origem:** o PDF apresenta apenas os campos “Letra a) (escreva aqui)”, “Letra b) (escreva aqui)”, “Letra c) (escreva aqui)” e “Letra d) (escreva aqui)”. Não há enunciados nem respostas preenchidas.
+
+- **a)** Enunciado e resposta não constam no PDF.
+- **b)** Enunciado e resposta não constam no PDF.
+- **c)** Enunciado e resposta não constam no PDF.
+- **d)** Enunciado e resposta não constam no PDF.
+
+---
+
+## Questão 14
+
+> **Pendente no material de origem:** o PDF apresenta apenas os campos “Letra a) (escreva aqui)”, “Letra b) (escreva aqui)”, “Letra c) (escreva aqui)” e “Letra d) (escreva aqui)”. Não há enunciados nem respostas preenchidas.
+
+- **a)** Enunciado e resposta não constam no PDF.
+- **b)** Enunciado e resposta não constam no PDF.
+- **c)** Enunciado e resposta não constam no PDF.
+- **d)** Enunciado e resposta não constam no PDF.
+
+---
+
+## Questão 15
+
+### a) Qual k a silhueta aponta como o melhor? Por que o notebook escolheu k = 3? Qual a lição?
+
+**Resposta:**
+
+A silhueta é maior em **k = 2 (0,580)**: há um grupo muito bem separado (setosa) e outro maior (versicolor + virginica, que se sobrepõem).
+
+Escolheu-se k = 3 por razão de domínio (distinguir as três espécies), sabendo que o par versicolor/virginica não se separa de forma nítida.
+
+A lição é que os indicadores orientam, mas a decisão final combina números e conhecimento do problema.
+
+### b) Calcule a pureza do agrupamento com k = 3, rotulando cada grupo pela espécie majoritária.
+
+**Resposta:**
+
+(50 + 39 + 36) / 150 = 125/150 = **0,833**.
+
+A pureza é de **83,3%**. Os 25 erros estão no par versicolor/virginica.
+
+### c) A inércia de k = 2 para k = 3 caiu quanto? E de 3 para 4? Por que a inércia sozinha não serve para escolher k?
+
+**Resposta:**
+
+- De k = 2 para k = 3: 223,732 − 140,966 = **82,766**.
+- De k = 3 para k = 4: 140,966 − 114,618 = **26,348**.
+
+O “cotovelo” está em k = 3. A inércia sempre diminui quando k aumenta (com k = n seria zero). Por isso, é preciso observar a queda e utilizar outros critérios, como silhueta, Davies-Bouldin e Calinski-Harabasz.
+
+### d) Por que a padronização piorou o ARI e a silhueta neste caso? Qual cuidado geral decorre disso?
+
+**Resposta:**
+
+Todas as medidas já estão em centímetros e em escalas parecidas. Ao padronizar, a largura da sépala (que pouco separa as espécies) passa a pesar tanto quanto as medidas da pétala (que separam muito).
+
+A regra geral é: **padronize, mas confira os resultados**. Não existe uma receita única para todos os conjuntos de dados.
+
+---
+
+## Questão 16
+
+### a) Por que a ligação single teve a maior silhueta (0,503) mesmo sendo a pior na prática? O que o dendrograma mostra?
+
+**Resposta:**
+
+A ligação single une flores em corrente e isola pontos extremos, podendo formar um grupo com apenas uma flor. Esses grupos minúsculos inflam a silhueta; portanto, um número isolado pode enganar.
+
+O dendrograma mostra a sequência de fusões e a altura em que ocorrem. Cortá-lo em uma determinada altura define o número de grupos.
+
+### b) No DBSCAN, o que são eps e min_samples? Por que eps = 0,3 foi rejeitado e eps = 0,7 escolhido? Verifique a porcentagem de ruído de eps = 0,7.
+
+**Resposta:**
+
+- **eps:** raio da vizinhança.
+- **min_samples:** número mínimo de pontos na vizinhança para um ponto ser considerado “central”. Pontos sem vizinhança suficiente são classificados como ruído.
+- **eps = 0,3:** 120 de 150 pontos = **80% de ruído**, sendo inaceitável.
+- **eps = 0,7:** 8 de 150 pontos = **5,3% de ruído** e dois grupos. Atende à regra de pelo menos dois grupos e no máximo 10% de ruído.
+
+### c) Em luas e círculos (conjuntos artificiais), o K-Means teve ARI de 0,247 e −0,003, enquanto o DBSCAN teve 1,000. Explique.
+
+**Resposta:**
+
+O K-Means assume grupos esféricos ou convexos em torno de centroides. Por isso, não separa bem formas curvas ou aninhadas; nos círculos, o ARI próximo de zero equivale a um resultado semelhante ao acaso.
+
+O DBSCAN agrupa por densidade, aceita formatos livres e identifica pontos de ruído. Portanto, consegue reconhecer melhor as formas de luas e círculos. Não existe um método melhor para todos os casos.
+
+### d) Nas íris, qual método você recomendaria para descrever “três espécies” e qual para descrever a estrutura natural dos dados? Justifique.
+
+**Resposta:**
+
+- **Para três grupos descritíveis:** K-Means (k = 3), com ARI de 0,620, ou hierárquico Ward, com ARI de 0,615. Ambos produzem grupos de tamanhos parecidos e fáceis de explicar.
+- **Para a estrutura natural:** DBSCAN (eps = 0,7), pois revela dois blocos: setosa e o conjunto versicolor + virginica, coerente com a estrutura de densidade dos dados.
+
+A escolha deve considerar o formato esperado dos grupos, o tamanho da base e a necessidade de explicar o resultado.
+
+---
+
+## Questão 17
+
+### a) Quantos componentes são necessários para manter pelo menos 99% da variância? O que se perde ao resumir as quatro medidas em dois componentes?
+
+**Resposta:**
+
+São necessários **três componentes**, que mantêm 99,48% da variância.
+
+Com dois componentes, mantêm-se 95,80% da variância e perdem-se 4,20%. A acurácia da regressão logística cai de 0,958 para 0,917, pois alguma informação útil para separar versicolor e virginica fica nos componentes descartados.
+
+### b) Interprete PC1 e PC2 a partir das cargas.
+
+**Resposta:**
+
+- **PC1:** comp_petala, larg_petala e comp_sepala têm o mesmo sinal e pesos parecidos. É um eixo de “tamanho geral da flor” e explica 72,77% da variância.
+- **PC2:** é dominado por larg_sepala (carga 0,926), separando flores de sépala larga e estreita, independentemente do tamanho.
+
+### c) Cite três cuidados ao usar o t-SNE. Escolher a perplexity 20 só porque a trustworthiness foi maior é suficiente?
+
+**Resposta:**
+
+Três cuidados:
+
+1. Executar com mais de uma perplexity e mais de uma semente.
+2. Não medir ou interpretar literalmente as distâncias entre grupos.
+3. Não utilizar o t-SNE como entrada de modelos preditivos; sua finalidade aqui é visualização.
+
+Não é suficiente escolher perplexity 20 apenas por apresentar trustworthiness maior. As diferenças observadas são pequenas (0,990 contra 0,987); a figura e a estabilidade entre sementes também devem ser avaliadas.
+
+### d) O que significa a queda da razão (maior − menor)/menor das distâncias de 289,739 (2 dimensões) para 0,158 (1.000 dimensões)?
+
+**Resposta:**
+
+Em muitas dimensões, as distâncias entre pontos ficam quase iguais. Assim, a diferença entre “perto” e “longe” perde significado, fenômeno conhecido como concentração de distâncias.
+
+Métodos baseados em distância, como k-NN, K-Means e DBSCAN, podem perder qualidade. Por isso, são utilizadas técnicas de seleção de variáveis e redução de dimensionalidade, como PCA. No conjunto Iris há apenas quatro dimensões, então esse problema não aparece de forma relevante.
+
+---
+
+## Questão 18
+
+### a) Quantos valores distintos de acurácia aparecem sem semente e com semente? Por que fixar a semente é indispensável para reproduzir um resultado?
+
+**Resposta:**
+
+Sem semente aparecem **dois valores distintos** (0,933 e 0,900). Com semente aparece **um único valor**.
+
+A semente fixa os sorteios (divisões, bootstrap e inicializações). Sem ela, o mesmo código pode produzir resultados diferentes em cada execução, dificultando a reprodução do estudo.
+
+### b) Liste os seis arquivos da pasta entrega_projeto_iris/ e a função de cada um. Cite um item que deve ir no .gitignore e um que nunca pode subir ao GitHub.
+
+**Resposta:**
+
+| Arquivo | Função |
+|---|---|
+| README.md | Documentação do projeto |
+| iris.csv | Dados utilizados |
+| metricas.json | Números e métricas do teste |
+| modelo_classificacao.joblib | Modelo de classificação salvo |
+| modelo_regressao.joblib | Modelo de regressão salvo |
+| requirements.txt | Versões das bibliotecas utilizadas |
+
+No .gitignore podem ficar itens como __pycache__/, .ipynb_checkpoints/ ou *.joblib (quando os modelos forem grandes).
+
+Nunca devem ser enviados ao GitHub senhas, chaves de API ou dados pessoais reais protegidos pela LGPD.
+
+### c) Compare as três importâncias da tabela. Elas concordam? Por que podem discordar e por que importância não é causa?
+
+**Resposta:**
+
+Concordam no essencial: larg_petala e comp_petala lideram em todos os métodos. A ordem de larg_sepala e comp_sepala varia; a logística dá mais peso a comp_sepala, enquanto a floresta quase ignora larg_sepala.
+
+Cada método responde a uma pergunta diferente: coeficiente padronizado, divisões da árvore e queda de desempenho ao embaralhar a coluna.
+
+Importância mostra o que o modelo utiliza, não o que “faz” a flor ser de uma espécie. Variáveis correlacionadas podem dividir a importância entre si.
+
+### d) Calcule a acurácia global em validação cruzada e o recall de cada espécie. Onde estão os erros e o que o projeto deve fazer com eles?
+
+**Resposta:**
+
+- **Acurácia:** (40 + 38 + 37) / 120 = 115/120 = **0,958**.
+- **Recall da setosa:** 40/40 = **1,000**.
+- **Recall da versicolor:** 38/40 = **0,950**.
+- **Recall da virginica:** 37/40 = **0,925**.
+
+Os cinco erros estão no par versicolor/virginica; não houve erro na setosa. A ação recomendada é encaminhar os casos dessa região, especialmente os de baixa confiança, para conferência do botânico.
+
+---
+
+## Questão 19
+
+### a) A partir da tabela, calcule o total de flores, de acertos e de erros e a acurácia geral. Em quais faixas estão os erros?
+
+**Resposta:**
+
+- **Total de flores:** 3 + 25 + 44 + 48 = **120**.
+- **Total de acertos:** 1 + 22 + 44 + 48 = **115**.
+- **Total de erros:** **5** (dois na faixa abaixo de 0,60 e três na faixa de 0,60 a 0,80).
+- **Acurácia:** 115/120 = **0,958**.
+
+### b) Proponha a regra “confiança < 0,80 vai ao botânico”. Quantas flores seriam encaminhadas e qual é o custo dessa regra?
+
+**Resposta:**
+
+Seriam encaminhadas 3 + 25 = **28 flores**, o que representa **23,3%** da base (28/120).
+
+A regra captura os **5 dos 5 erros**. O custo é que o botânico precisaria conferir aproximadamente uma em cada quatro flores. A maioria dessas 28 flores estava correta: 23 acertos entre as 28 encaminhadas.
+
+O limite de 0,80 é uma proposta didática e deve ser discutido com os profissionais que utilizarão o modelo.
+
+### c) Escreva um resumo de até cinco linhas, sem jargão, para um gestor, usando os números do notebook.
+
+**Resposta modelo:**
+
+“Medimos 150 flores de íris (três espécies) e treinamos modelos para descobrir a espécie pelas medidas. Em 30 flores nunca vistas, o melhor modelo acertou cerca de 93% (intervalo provável: 83% a 100%). A setosa é fácil de identificar; o difícil é separar versicolor de virginica. Como a base é pequena, casos duvidosos devem ser conferidos por um especialista.”
+
+### d) Aplique a rubrica do ensaio a uma equipe com notas 4, 3, 3 e 4 e converta para nota de 0 a 10. Mostre a fórmula.
+
+**Resposta:**
+
+Fórmula: Nota = (soma das notas / (4 × número de critérios)) × 10
+
+Substituindo:
+
+Nota = (4 + 3 + 3 + 4) / (4 × 4) × 10  
+Nota = 14 / 16 × 10 = 8,75
+
+Arredondando para uma casa decimal, a nota é **8,8**.
+
+---
+
+## Questão 20
+
+> **Não localizada no material de origem:** o PDF apresenta a Aula 20 com roteiro de apresentação final, perguntas prováveis da banca e rubrica de avaliação, mas não contém uma seção numerada como “Questão 20” com letras a, b, c e d.
+
+- **a)** Não há enunciado de Questão 20 no PDF.
+- **b)** Não há enunciado de Questão 20 no PDF.
+- **c)** Não há enunciado de Questão 20 no PDF.
+- **d)** Não há enunciado de Questão 20 no PDF.
+
+---
+
+## Observação final
+
+Este documento reflete o conteúdo encontrado no PDF enviado. Para completar as questões 6, 7 e 11 a 14, é necessário obter os enunciados correspondentes. Para acrescentar uma Questão 20, também será necessário fornecer o enunciado, pois essa questão não aparece numerada no arquivo original.
