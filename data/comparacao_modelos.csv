@@ -1,0 +1,8 @@
+Modelo,Acuracia_media_validacao_cruzada
+SVM_busca_em_grade,0.972
+Random_Forest,0.961
+SVM_kernel_poly,0.958
+Regressao_logistica,0.958
+Arvore_decisao,0.947
+Naive_Bayes_Gaussiano,0.947
+KNN,0.933
