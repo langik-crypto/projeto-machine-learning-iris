@@ -12,7 +12,7 @@
 | 11 | Respondida com base na avaliação AV03 |
 | 12 | Respondida com base na avaliação AV03 |
 | 13 | Respondida com base na avaliação AV03 |
-| 14 | Campo em branco |
+| 14 | Respondida com base na avaliação AV03 |
 | 15 a 19 | Com respostas |
 | 20 | Não localizada no PDF |
 
@@ -636,12 +636,38 @@ O conjunto de teste deve ser aberto apenas uma vez para evitar vazamento de dado
 
 ## Questão 14
 
-> **Pendente no material de origem:** o PDF apresenta apenas os campos “Letra a) (escreva aqui)”, “Letra b) (escreva aqui)”, “Letra c) (escreva aqui)” e “Letra d) (escreva aqui)”. Não há enunciados nem respostas preenchidas.
+### a) Descreva os passos do algoritmo K-Means implementado no notebook.
 
-- **a)** Enunciado e resposta não constam no PDF.
-- **b)** Enunciado e resposta não constam no PDF.
-- **c)** Enunciado e resposta não constam no PDF.
-- **d)** Enunciado e resposta não constam no PDF.
+**Resposta:**
+
+1. Escolher os **k centróides iniciais**.
+2. Atribuir cada ponto ao centróide mais próximo, utilizando a distância euclidiana.
+3. Recalcular cada centróide pela média dos pontos pertencentes ao grupo.
+4. Repetir os passos de atribuição e atualização dos centróides até atingir a convergência.
+
+### b) O que é a inércia? Por que as variáveis foram padronizadas antes do agrupamento?
+
+**Resposta:**
+
+A inércia é a soma das distâncias quadráticas dos pontos até seus respectivos centróides. Ela mede a compactação dos clusters: quanto menor a inércia, mais próximos os pontos estão dos centróides.
+
+A padronização evita que variáveis com escalas ou amplitudes maiores dominem o cálculo da distância euclidiana. Assim, as quatro medidas podem contribuir de forma comparável para o agrupamento.
+
+### c) Por que a inicialização "random" teve inércia máxima de 192,037, enquanto a mínima foi 140,966? Que regra prática o notebook recomenda?
+
+**Resposta:**
+
+Na inicialização aleatória (*random*), os centróides iniciais podem ficar mal posicionados. Isso pode levar o algoritmo a convergir para mínimos locais diferentes, alguns com agrupamentos menos compactos. Por isso, a inércia máxima chegou a **192,037**, enquanto a mínima foi **140,966**.
+
+A regra prática é utilizar a inicialização **k-means++** e realizar múltiplas reinicializações (parâmetro n_init), selecionando a solução com a menor inércia.
+
+### d) Explique o ARI (0 a 1) e por que a espécie só é usada no final.
+
+**Resposta:**
+
+O ARI (*Adjusted Rand Index*) mede a concordância entre os agrupamentos gerados pelo algoritmo e as classes reais, descontando a concordância que poderia ocorrer ao acaso. Um valor próximo de **0** indica concordância semelhante à aleatória, enquanto **1** indica concordância perfeita.
+
+A variável espécie só é utilizada no final porque o K-Means é um algoritmo não supervisionado: ele deve formar os grupos utilizando apenas as características das flores. Os rótulos reais são usados depois para avaliar externamente a qualidade dos agrupamentos, sem influenciar sua formação.
 
 ---
 
