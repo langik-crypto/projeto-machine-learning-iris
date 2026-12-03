@@ -2,6 +2,7 @@
 
 > Documento de estudo com as respostas das 20 questões, consolidando o notebook de referência e o caderno de avaliação AV03. As questões 6, 7 e 11 a 14 foram completadas com os enunciados da AV03; ajustes de organização e clareza foram feitos sem alterar o conteúdo técnico.
 
+<a id="indice"></a>
 ## Índice
 
 | Questão | Tema | Situação |
@@ -69,6 +70,9 @@ A árvore só utilizou a metade A, então sua nota é uma avaliação mais hones
 
 Porque o desempenho nos dados usados para criar a regra pode ser otimista: a regra pode ter “decorado” esses casos. Somente dados novos mostram se ela consegue generalizar.
 
+
+[↑ Voltar ao índice](#indice)
+
 ---
 
 <a id="questao-02"></a>
@@ -110,6 +114,9 @@ Portanto, são permitidos no máximo **dois erros no total**. Para manter recall
 - **Conjunto de avaliação:** teste final com 30 flores, sendo 10 de cada espécie, sem utilização desses dados durante o treinamento.
 - **Regressão:** meta adicional de R² igual ou superior a 0,90 no conjunto de teste correspondente.
 
+
+[↑ Voltar ao índice](#indice)
+
 ---
 
 <a id="questao-03"></a>
@@ -150,6 +157,9 @@ O projeto deve registrar a origem dos dados, a versão utilizada e as correçõe
 As espécies versicolor e virginica apresentam maior sobreposição nas distribuições das medidas, principalmente nas medidas da sépala e também nas medidas da pétala.
 
 Isso indica que essas duas espécies possuem características mais semelhantes, dificultando sua diferenciação pelo modelo e aumentando a possibilidade de erros de classificação entre elas.
+
+
+[↑ Voltar ao índice](#indice)
 
 ---
 
@@ -208,6 +218,9 @@ Porque a base já possuía 12 células ausentes artificiais e, durante a limpeza
 
 Assim, o total passou a ser de **14 células ausentes (12 + 2)**.
 
+
+[↑ Voltar ao índice](#indice)
+
 ---
 
 <a id="questao-05"></a>
@@ -246,6 +259,9 @@ O Pipeline garante isso porque aprende os parâmetros de pré-processamento some
 Gera duas colunas, pois a opção drop="first" remove uma das três categorias para evitar redundância.
 
 Não devemos codificar as espécies como 0, 1 e 2 porque elas não possuem uma ordem natural. Essa codificação poderia fazer o modelo interpretar que existe uma relação hierárquica ou numérica entre as espécies, o que não é verdadeiro.
+
+
+[↑ Voltar ao índice](#indice)
 
 ---
 
@@ -304,6 +320,9 @@ Um padrão curvo no gráfico de resíduos indicaria que existe uma relação nã
 
 Mantendo as demais variáveis constantes, o coeficiente indica que uma flor da categoria virginica tem comprimento de pétala previsto aproximadamente **1,886 cm maior** que o da categoria de referência utilizada na codificação da variável espécie.
 
+
+[↑ Voltar ao índice](#indice)
+
 ---
 
 <a id="questao-07"></a>
@@ -359,6 +378,9 @@ Eu escolheria o limiar **0,20**, pois ele apresenta recall de 1,00 (100%), ident
 
 O limiar deve ser definido pelos responsáveis pelo projeto, considerando o objetivo da aplicação e o custo de cada tipo de erro. Neste caso, como deixar passar uma virginica é mais grave que gerar um falso alarme, deve-se priorizar um limiar com recall elevado.
 
+
+[↑ Voltar ao índice](#indice)
+
 ---
 
 <a id="questao-08"></a>
@@ -399,6 +421,9 @@ A árvore decide quase só com as medidas da pétala: comp_petala possui import�
 
 A medida larg_sepala não foi usada (importância 0). Isso é coerente com a análise exploratória, pois a sépala separa pouco as espécies.
 
+
+[↑ Voltar ao índice](#indice)
+
 ---
 
 <a id="questao-09"></a>
@@ -435,6 +460,9 @@ A floresta não extrapola: nunca prevê um valor fora da faixa vista no treino.
 Indica que a importância varia muito em cada árvore, dependendo das variáveis sorteadas e das amostras utilizadas.
 
 As duas medidas da pétala são correlacionadas e dividem a importância entre si. Por isso, a média é mais confiável que o valor de uma árvore isolada.
+
+
+[↑ Voltar ao índice](#indice)
 
 ---
 
@@ -480,6 +508,9 @@ Deve-se utilizar **validação cruzada**, que é mais estável do que uma única
 6. Abrir o conjunto de teste uma única vez.
 
 O resultado é confiável porque o conjunto de teste permaneceu separado durante as escolhas e o pré-processamento foi ajustado somente com os dados de treino. O teste foi utilizado apenas na avaliação final.
+
+
+[↑ Voltar ao índice](#indice)
 
 ---
 
@@ -543,6 +574,9 @@ Limiar = custo do FP / (custo do FP + custo do FN)
 Limiar = 1 / (1 + 5) = 1 / 6 = **0,167 (16,7%)**.
 
 Esse valor indica que, como o falso negativo é mais caro, o limiar teórico deve ser mais baixo para reduzir a chance de deixar passar uma virginica.
+
+
+[↑ Voltar ao índice](#indice)
 
 ---
 
@@ -613,6 +647,9 @@ Na validação cruzada de 5 dobras, as 120 flores são divididas em cinco partes
 
 Assim, cada dobra contém 24 flores para validação e as outras 96 são utilizadas para treinamento naquela rodada.
 
+
+[↑ Voltar ao índice](#indice)
+
 ---
 
 <a id="questao-13"></a>
@@ -657,6 +694,9 @@ Margem = 0,933 − 0,930 = **0,003**, ou seja, **0,3 ponto percentual** acima da
 
 O conjunto de teste deve ser aberto apenas uma vez para evitar vazamento de dados e que o modelo seja ajustado repetidamente com base nos resultados desse conjunto. Assim, preserva-se uma avaliação final mais imparcial da capacidade de generalização do modelo.
 
+
+[↑ Voltar ao índice](#indice)
+
 ---
 
 <a id="questao-14"></a>
@@ -694,6 +734,9 @@ A regra prática é utilizar a inicialização **k-means++** e realizar múltipl
 O ARI (*Adjusted Rand Index*) mede a concordância entre os agrupamentos gerados pelo algoritmo e as classes reais, descontando a concordância que poderia ocorrer ao acaso. Um valor próximo de **0** indica concordância semelhante à aleatória, enquanto **1** indica concordância perfeita.
 
 A variável espécie só é utilizada no final porque o K-Means é um algoritmo não supervisionado: ele deve formar os grupos utilizando apenas as características das flores. Os rótulos reais são usados depois para avaliar externamente a qualidade dos agrupamentos, sem influenciar sua formação.
+
+
+[↑ Voltar ao índice](#indice)
 
 ---
 
@@ -735,6 +778,9 @@ Todas as medidas já estão em centímetros e em escalas parecidas. Ao padroniza
 
 A regra geral é: **padronize, mas confira os resultados**. Não existe uma receita única para todos os conjuntos de dados.
 
+
+[↑ Voltar ao índice](#indice)
+
 ---
 
 <a id="questao-16"></a>
@@ -773,6 +819,9 @@ O DBSCAN agrupa por densidade, aceita formatos livres e identifica pontos de ru�
 - **Para a estrutura natural:** DBSCAN (eps = 0,7), pois revela dois blocos: setosa e o conjunto versicolor + virginica, coerente com a estrutura de densidade dos dados.
 
 A escolha deve considerar o formato esperado dos grupos, o tamanho da base e a necessidade de explicar o resultado.
+
+
+[↑ Voltar ao índice](#indice)
 
 ---
 
@@ -813,6 +862,9 @@ Não é suficiente escolher perplexity 20 apenas por apresentar trustworthiness 
 Em muitas dimensões, as distâncias entre pontos ficam quase iguais. Assim, a diferença entre “perto” e “longe” perde significado, fenômeno conhecido como concentração de distâncias.
 
 Métodos baseados em distância, como k-NN, K-Means e DBSCAN, podem perder qualidade. Por isso, são utilizadas técnicas de seleção de variáveis e redução de dimensionalidade, como PCA. No conjunto Iris há apenas quatro dimensões, então esse problema não aparece de forma relevante.
+
+
+[↑ Voltar ao índice](#indice)
 
 ---
 
@@ -865,6 +917,9 @@ Importância mostra o que o modelo utiliza, não o que “faz” a flor ser de u
 
 Os cinco erros estão no par versicolor/virginica; não houve erro na setosa. A ação recomendada é encaminhar os casos dessa região, especialmente os de baixa confiança, para conferência do botânico.
 
+
+[↑ Voltar ao índice](#indice)
+
 ---
 
 <a id="questao-19"></a>
@@ -907,6 +962,9 @@ Nota = (4 + 3 + 3 + 4) / (4 × 4) × 10
 Nota = 14 / 16 × 10 = 8,75
 
 Arredondando para uma casa decimal, a nota é **8,8**.
+
+
+[↑ Voltar ao índice](#indice)
 
 ---
 
@@ -964,7 +1022,11 @@ O SVM (busca em grade) apresentou a maior acurácia média, de **0,972 ± 0,026*
 
 Como 0,958 é maior que 0,946, a regressão logística atende ao critério. Entre modelos com desempenho dentro dessa faixa, escolhemos o de menor complexidade (nível 1), por ser mais simples de interpretar, manter e justificar aos usuários, além de reduzir a complexidade desnecessária do projeto.
 
+
+[↑ Voltar ao índice](#indice)
+
 ---
+
 
 ## Observação final
 
