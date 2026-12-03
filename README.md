@@ -4,6 +4,12 @@ Projeto de estudo e portfólio com o conjunto de dados **Iris**, utilizando Pyth
 
 [AV03 do aluno](av03_aluno/README.md) · [Questões 01 a 20](questoes/README.md) · [Galeria de gráficos](graficos/README.md)
 
+## Equipe
+
+- Jessica Lange Miranda Barbosa
+- Bruno Leandro Teixeira da Silva
+- Mario Vinícius Souza de Carvalho
+
 ## Objetivos
 
 - Realizar análise exploratória e visualização dos dados.
@@ -38,6 +44,8 @@ Python · pandas · NumPy · Matplotlib · Seaborn · Scikit-learn · Jupyter No
     │   ├── matriz_confusao.svg
     │   ├── medidas_petala_por_especie.svg
     │   └── pca_variancia.svg
+    ├── notebook/
+    │   └── ML_Aplicado_Iris_Completo_Aulas_1_a_20.ipynb
     ├── questoes/
     │   ├── README.md
     │   └── questoes_01_a_20.md
@@ -71,7 +79,7 @@ Os arquivos CSV derivados estão na pasta [data/](data/).
 
 ## Reprodutibilidade
 
-Este repositório contém tabelas derivadas, visualizações e documentação dos resultados apresentados no material de referência. A exportação original do Google Colab em PDF não é um notebook executável. Para reproduzir integralmente as análises, adicione também o arquivo-fonte original **.ipynb**, com o código e a sequência de execução.
+O notebook executável com as aulas 1 a 20 está em [notebook/ML_Aplicado_Iris_Completo_Aulas_1_a_20.ipynb](notebook/ML_Aplicado_Iris_Completo_Aulas_1_a_20.ipynb). Ele preserva as células de código e texto e pode ser aberto no Jupyter Notebook ou no Google Colab.
 
 ---
 Projeto educacional para aprendizagem e portfólio em Ciência de Dados e Machine Learning.
