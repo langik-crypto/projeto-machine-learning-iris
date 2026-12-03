@@ -4,11 +4,18 @@ Projeto de estudo e portfólio com o conjunto de dados **Iris**, utilizando Pyth
 
 [AV03 do aluno](av03_aluno/README.md) · [Questões 01 a 20](questoes/README.md) · [Galeria de gráficos](graficos/README.md)
 
-## Equipe
+## Identificação acadêmica
 
-- Jessica Lange Miranda Barbosa
-- Bruno Leandro Teixeira da Silva
-- Mario Vinícius Souza de Carvalho
+| Campo | Informação |
+|---|---|
+| **Instituição** | CETAM – Centro de Educação Tecnológica do Amazonas (Manaus – AM) |
+| **Curso** | Técnico de Nível Médio em Inteligência Artificial |
+| **Componente Curricular** | Machine Learning Aplicado – 60h |
+| **Professora** | Priscila Gonçalves |
+| **Integrantes do trio** | Jessica Lange Miranda Barbosa; Bruno Leandro Teixeira da Silva; Mario Vinícius Souza de Carvalho |
+| **Turma / Turno** | 2026/1 – Noturno |
+| **Avaliação** | AV03 — Caderno de 20 Questões + Notebook Colab + Entrega Técnica GitHub |
+| **Semente de Reprodutibilidade** | `SEED = 42` |
 
 ## Objetivos
 
