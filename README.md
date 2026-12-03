@@ -12,7 +12,9 @@ Projeto de estudo e portfólio com o conjunto de dados **Iris**, utilizando Pyth
 | **Curso** | Técnico de Nível Médio em Inteligência Artificial |
 | **Componente Curricular** | Machine Learning Aplicado – 60h |
 | **Professora** | Priscila Gonçalves |
-| **Integrantes do trio** | Jessica Lange Miranda Barbosa; Bruno Leandro Teixeira da Silva; Mario Vinícius Souza de Carvalho |
+| **Aluno 1** | Jessica Lange Miranda Barbosa |
+| **Aluno 2** | Bruno Leandro Teixeira da Silva |
+| **Aluno 3** | Mario Vinícius Souza de Carvalho |
 | **Turma / Turno** | 2026/1 – Noturno |
 | **Avaliação** | AV03 — Caderno de 20 Questões + Notebook Colab + Entrega Técnica GitHub |
 | **Semente de Reprodutibilidade** | `SEED = 42` |
